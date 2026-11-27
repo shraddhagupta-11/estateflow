@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstateFlow — Find a place to call yours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#172b3a;--navy2:#233e50;--ink:#202c33;--muted:#75828a;--ivory:#f5f4f0;--paper:#fff;--gold:#b59a72;--line:#e7e5df;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.55}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.eyebrow{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);font-weight:700}.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.7px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border:1px solid transparent;background:var(--gold);color:#172b3a;font-weight:700;font-size:12px;letter-spacing:.4px;transition:.2s}.btn:hover{background:#c5ad8a;transform:translateY(-1px)}.btn.dark{background:var(--navy);color:white}.btn.dark:hover{background:var(--navy2)}.btn.outline{background:transparent;border-color:rgba(255,255,255,.55);color:white}.btn.light-outline{background:transparent;border-color:var(--line);color:var(--navy)}.text-link{font-size:12px;font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:5px}.section{padding:94px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px}.section-head h2{font:500 clamp(34px,4vw,48px)/1.12 var(--serif);margin:10px 0 0;color:var(--navy)}.section-head p{max-width:400px;color:var(--muted);font-size:13px;margin:0}
+header{position:absolute;z-index:20;top:0;left:0;right:0;color:white;border-bottom:1px solid rgba(255,255,255,.18)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{font:700 23px var(--serif);letter-spacing:1px}.brand span{color:var(--gold)}.navlinks{display:flex;gap:30px;align-items:center;font-size:11px;letter-spacing:1px;text-transform:uppercase}.navlinks a{opacity:.88}.navlinks a:hover{color:#d5bd99}.nav-cta{padding:11px 16px;border:1px solid rgba(255,255,255,.55);font-size:10px;letter-spacing:1px;text-transform:uppercase}.menu{display:none;background:none;color:white;border:0;font-size:25px}
+.hero{min-height:730px;height:94vh;max-height:900px;position:relative;color:white;display:flex;align-items:center;background:linear-gradient(90deg,rgba(12,28,39,.78) 0%,rgba(12,28,39,.43) 52%,rgba(12,28,39,.08) 100%),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=88') center/cover}.hero:after{content:"";position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(transparent,rgba(13,27,36,.48))}.hero-content{position:relative;z-index:1;padding-top:75px;max-width:720px}.hero h1{font:500 clamp(54px,7vw,88px)/1.02 var(--serif);letter-spacing:-2px;margin:18px 0 20px}.hero p{max-width:510px;color:rgba(255,255,255,.82);font-size:15px;line-height:1.8;margin:0 0 30px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero-note{position:absolute;z-index:2;right:0;bottom:48px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.75);writing-mode:vertical-rl}
+.search-shell{position:relative;z-index:5;margin-top:-48px}.searchbox{background:white;box-shadow:0 18px 50px rgba(23,43,58,.12);padding:20px 22px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:14px;align-items:end}.field label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);font-weight:700;margin:0 0 7px}.field input,.field select,.field textarea{width:100%;border:0;border-bottom:1px solid var(--line);padding:9px 2px;background:white;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field select:focus{border-color:var(--gold)}
+.intro-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:76px;align-items:center}.intro-image{height:500px;position:relative}.intro-image img{width:100%;height:100%;object-fit:cover}.image-caption{position:absolute;bottom:-20px;right:-20px;background:var(--gold);color:var(--navy);padding:18px 23px;font:500 18px var(--serif)}.intro-copy h2{font:500 clamp(37px,4vw,52px)/1.12 var(--serif);color:var(--navy);margin:13px 0 20px}.intro-copy p{font-size:14px;color:var(--muted);line-height:1.9}.stat-row{display:flex;gap:34px;margin:28px 0}.stat strong{display:block;font:500 30px var(--serif);color:var(--navy)}.stat span{font-size:10px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
+.catalogue{background:#eeede8}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 25px}.chip{border:1px solid #d9d7d0;background:transparent;color:#64717a;padding:9px 15px;font-size:10px;letter-spacing:.6px;text-transform:uppercase}.chip.active,.chip:hover{background:var(--navy);border-color:var(--navy);color:white}.catalogue-tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;color:var(--muted);font-size:12px}.catalogue-tools select{padding:9px 12px;border:1px solid var(--line);background:white;color:var(--ink);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.property-card{background:white;transition:.25s;cursor:pointer}.property-card:hover{transform:translateY(-5px);box-shadow:0 18px 35px rgba(23,43,58,.10)}.card-img{height:245px;position:relative;overflow:hidden}.card-img img{width:100%;height:100%;object-fit:cover;transition:.5s}.property-card:hover .card-img img{transform:scale(1.04)}.tag{position:absolute;top:15px;left:15px;background:var(--navy);color:white;padding:7px 10px;font-size:9px;letter-spacing:1px;text-transform:uppercase}.tag.gold{background:var(--gold);color:var(--navy)}.heart{position:absolute;right:14px;top:13px;border:0;border-radius:50%;width:34px;height:34px;background:rgba(255,255,255,.92);color:var(--navy);font-size:17px}.card-body{padding:20px}.card-location{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}.card-title{font:500 23px var(--serif);color:var(--navy);margin:7px 0}.card-desc{font-size:12px;color:var(--muted);margin:0 0 17px}.specs{display:flex;gap:17px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:10px;color:#64717a}.price-row{display:flex;justify-content:space-between;align-items:center;padding-top:15px}.price{font-size:18px;font-weight:700;color:var(--navy)}.price small{display:block;font-size:9px;color:var(--muted);font-weight:400}.arrow{font-size:19px;color:var(--gold)}
+.feature-band{background:var(--navy);color:white;padding:85px 0}.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.feature-grid h2{font:500 clamp(38px,4vw,52px)/1.12 var(--serif);margin:12px 0 18px}.feature-grid p{font-size:13px;color:#c0cbd1;line-height:1.9}.feature-image{height:440px}.feature-image img{width:100%;height:100%;object-fit:cover}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{padding:28px 25px;border:1px solid var(--line);background:rgba(255,255,255,.55);min-height:220px}.service .num{font:500 24px var(--serif);color:var(--gold)}.service h3{font:500 24px var(--serif);color:var(--navy);margin:15px 0 8px}.service p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+.gallery-grid{display:grid;grid-template-columns:1.25fr .75fr .75fr;grid-template-rows:210px 210px;gap:12px}.gallery-grid img{width:100%;height:100%;object-fit:cover}.gallery-grid img:first-child{grid-row:span 2}.gallery-grid img:last-child{grid-column:2/4}
+.process{background:#eeede8}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}.step{border-top:1px solid #c8c5bc;padding-top:18px}.step span{font:500 25px var(--serif);color:var(--gold)}.step h3{font:500 20px var(--serif);color:var(--navy);margin:10px 0}.step p{font-size:12px;color:var(--muted);line-height:1.8}
+.cta{background:linear-gradient(90deg,rgba(18,39,53,.88),rgba(18,39,53,.58)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85') center/cover;color:white;padding:90px 0;text-align:center}.cta h2{font:500 clamp(38px,5vw,58px)/1.1 var(--serif);margin:12px 0}.cta p{max-width:530px;margin:0 auto 25px;color:#d9e0e4;font-size:13px}
+footer{background:#102330;color:white;padding:55px 0 25px}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}.footer-grid p,.footer-grid a{font-size:11px;color:#aebbc3;line-height:2}.footer-grid h4{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#d4bd98;margin:0 0 14px}.footer-brand{font:700 25px var(--serif)}.copyright{border-top:1px solid rgba(255,255,255,.13);margin-top:38px;padding-top:18px;color:#81919a;font-size:10px;display:flex;justify-content:space-between}
+.modal{position:fixed;inset:0;background:rgba(9,22,31,.72);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-panel{background:white;width:min(900px,100%);max-height:90vh;overflow:auto;position:relative}.modal-close{position:absolute;right:15px;top:15px;z-index:2;border:0;background:white;width:38px;height:38px;border-radius:50%;font-size:22px}.detail-grid{display:grid;grid-template-columns:1.05fr .95fr}.detail-image{min-height:480px}.detail-image img{width:100%;height:100%;object-fit:cover}.detail-content{padding:45px 35px}.detail-content h2{font:500 34px var(--serif);color:var(--navy);margin:10px 0}.detail-content p{font-size:13px;color:var(--muted);line-height:1.8}.detail-price{font-size:25px;font-weight:700;color:var(--navy);margin:15px 0}.detail-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.detail-specs div{padding:12px;background:var(--ivory);font-size:11px}.detail-specs strong{display:block;color:var(--navy);font-size:13px}
+.form-panel{width:min(560px,100%);padding:38px}.form-panel h2{font:500 34px var(--serif);color:var(--navy);margin:8px 0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-grid .full{grid-column:1/-1}.form-grid textarea{min-height:90px;resize:vertical}.success{display:none;background:#eaf2ed;color:#315d43;padding:13px;font-size:12px;margin-top:14px}.empty{grid-column:1/-1;padding:45px;text-align:center;color:var(--muted);background:white}
+@media(max-width:900px){.navlinks{gap:16px}.searchbox{grid-template-columns:repeat(2,1fr)}.searchbox .btn{grid-column:1/-1}.intro-grid,.feature-grid{gap:35px}.cards{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.wrap{width:min(100% - 32px,1180px)}.nav{height:70px}.menu{display:block}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:var(--navy);padding:22px;flex-direction:column;align-items:flex-start}.navlinks.show{display:flex}.nav-cta{display:none}.hero{height:760px;min-height:680px;background-position:58% center}.hero h1{font-size:57px}.hero-note{display:none}.searchbox{grid-template-columns:1fr 1fr;padding:16px}.searchbox .field:first-child{grid-column:1/-1}.section{padding:68px 0}.section-head{display:block}.section-head p{margin-top:15px}.intro-grid,.feature-grid{grid-template-columns:1fr}.intro-image{height:340px;margin-right:14px}.image-caption{right:-14px}.intro-copy{padding-top:12px}.stat-row{gap:20px}.cards{grid-template-columns:1fr}.card-img{height:250px}.feature-image{height:300px;grid-row:1}.service-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 150px}.gallery-grid img:first-child{grid-row:span 2}.gallery-grid img:last-child{grid-column:auto}.steps{grid-template-columns:1fr 1fr;gap:25px}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.copyright{display:block;line-height:2}.detail-grid{grid-template-columns:1fr}.detail-image{min-height:250px;height:260px}.detail-content{padding:27px 22px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.form-panel{padding:28px 20px}.catalogue-tools{align-items:flex-start;gap:12px;flex-direction:column}}
+
+/* Storytelling refinements */
+.discovery-grid{grid-template-columns:repeat(3,1fr)}
+.discovery-card{display:flex;flex-direction:column;align-items:flex-start;min-height:260px;transition:transform .25s,background .25s,border-color .25s}
+.discovery-card:hover{transform:translateY(-7px);background:#fff;border-color:#c8b28e}
+.discovery-card .text-link{margin-top:auto;padding-top:25px}
+.section-head .eyebrow{margin-bottom:5px}
+.hero-content{max-width:760px}
+.hero h1{max-width:700px}
+.hero p{font-size:16px}
+.property-card{border:1px solid rgba(23,43,58,.04)}
+.step{position:relative}
+.step:after{content:"";display:block;width:34px;height:2px;background:var(--gold);margin-top:17px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:650px){.discovery-grid{grid-template-columns:1fr}.discovery-card{min-height:210px}}
+
+
+/* Image-led narrative choice cards */
+.story-choices{background:#f5f4f0;padding-top:84px;padding-bottom:96px}
+.story-intro{display:flex;align-items:center;gap:13px;color:#74818a;font:italic 16px var(--serif);margin:-7px 0 26px}
+.story-line{width:38px;height:1px;background:var(--gold);display:inline-block}
+.story-choice-grid{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:330px 330px;gap:15px}
+.story-choice{position:relative;display:block;overflow:hidden;min-height:260px;color:white;background:#172b3a;isolation:isolate}
+.story-choice:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,30,.08) 0%,rgba(10,22,30,.12) 30%,rgba(10,22,30,.78) 100%);z-index:0;transition:background .35s}
+.story-choice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.story-choice:hover img{transform:scale(1.055)}
+.story-choice:hover:after{background:linear-gradient(180deg,rgba(10,22,30,.12),rgba(10,22,30,.78))}
+.choice-index{position:absolute;top:22px;left:24px;font-size:9px;letter-spacing:1.7px;font-weight:700;color:rgba(255,255,255,.85);z-index:1}
+.choice-copy{position:absolute;left:28px;right:24px;bottom:25px;display:flex;flex-direction:column;align-items:flex-start;z-index:1}
+.choice-kicker{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#e0c9a5;margin-bottom:8px}
+.choice-copy strong{font:500 clamp(30px,3.7vw,48px)/1.03 var(--serif);letter-spacing:-.6px}
+.choice-action{display:flex;align-items:center;gap:20px;margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.5);width:100%;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.choice-action b{font-size:17px;font-weight:400;color:#e0c9a5;transition:transform .2s}
+.story-choice:hover .choice-action b{transform:translate(4px,-2px)}
+.story-work{grid-column:2;grid-row:1}
+.story-rent{grid-column:1;grid-row:2}
+.story-own{grid-column:2;grid-row:2}
+.story-footnote{text-align:center;color:#7b858b;font:italic 15px var(--serif);margin-top:27px}
+@media(min-width:900px){.story-home{grid-row:1;grid-column:1}.story-work{grid-row:1;grid-column:2}.story-rent{grid-row:2;grid-column:1}.story-own{grid-row:2;grid-column:2}}
+@media(max-width:650px){.story-choice-grid{grid-template-columns:1fr;grid-template-rows:repeat(4,310px)}.story-home,.story-work,.story-rent,.story-own{grid-column:1;grid-row:auto}.choice-copy{left:20px;right:20px;bottom:21px}.choice-copy strong{font-size:39px}.choice-index{left:20px;top:18px}.story-intro{font-size:14px}}
+
+
+/* Original EstateFlow palette retained: deep navy, warm ivory, muted gold */
+:root{
+ --navy:#172B3A;--navy2:#233E50;--ink:#202C33;--muted:#75828A;
+ --ivory:#F5F4F0;--paper:#FFFFFF;--gold:#B59A72;--line:#E7E5DF;
+}
+body{background:var(--ivory);color:var(--ink)}
+.eyebrow{color:var(--gold)}
+.btn{background:var(--gold);color:#172B3A}
+.btn:hover{background:#C5AD8A}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.dark:hover{background:var(--navy2)}
+.searchbox{background:#fff;border-top:3px solid var(--gold)}
+.intro-image{box-shadow:12px 12px 0 rgba(181,154,114,.28)}
+.image-caption{background:var(--gold);color:var(--navy)}
+.catalogue{background:#eeede8}
+.chip.active,.chip:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.property-card{background:#fff;border:1px solid rgba(23,43,58,.05)}
+.property-card:hover{box-shadow:0 18px 35px rgba(23,43,58,.12)}
+.tag{background:var(--navy);color:#fff}
+.tag.gold{background:var(--gold);color:var(--navy)}
+.price,.card-title{color:var(--navy)}
+.arrow{color:var(--gold)}
+.feature-band{background:var(--navy)}
+.feature-band .eyebrow{color:#D7C3A4}
+.feature-band .btn{background:var(--gold);color:var(--navy)}
+.service{background:rgba(255,255,255,.65);border-color:var(--line)}
+.service:hover{border-color:var(--gold)}
+.service .num{color:var(--gold)}
+.service h3{color:var(--navy)}
+.story-choices{background:#eeede8}
+.story-choice{background:var(--navy)}
+.story-choice:after{background:linear-gradient(180deg,rgba(12,28,39,.04) 0%,rgba(12,28,39,.18) 30%,rgba(12,28,39,.82) 100%)}
+.story-choice:hover:after{background:linear-gradient(180deg,rgba(12,28,39,.10),rgba(12,28,39,.86))}
+.choice-kicker{color:#E4D2B6}
+.choice-action{border-top-color:rgba(255,255,255,.58)}
+.choice-action b{color:#D7C3A4}
+.story-line{background:var(--gold)}
+.story-footnote{color:var(--muted)}
+.process{background:#eeede8}
+.step{border-top-color:#c8c5bc}
+.step span{color:var(--gold)}
+.step:after{background:var(--gold)}
+.cta{background-image:linear-gradient(90deg,rgba(18,39,53,.90),rgba(18,39,53,.62)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85')}
+.cta .eyebrow{color:#D7C3A4}
+.cta .btn{background:var(--gold);color:var(--navy)}
+footer{background:#102330}
+.footer-grid h4{color:#D7C3A4}
+.footer-brand span{color:var(--gold)!important}
+.modal-panel{background:#fff}
+.detail-specs div{background:var(--ivory)}
+.detail-price{color:var(--navy)}
+.success{background:#eaf2ed;color:#315d43}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Immersive visual storytelling journey */
+.visual-journey{padding:105px 0 38px;background:#F5F4F0;overflow:hidden}
+.journey-heading{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:end;margin-bottom:42px}
+.journey-heading h2{font:500 clamp(42px,5.2vw,66px)/1.02 var(--serif);letter-spacing:-1.8px;color:#172B3A;margin:13px 0 0;max-width:650px}
+.journey-heading h2 em{color:#9B815E;font-weight:500}
+.journey-heading p{font-size:14px;line-height:1.9;color:#71808A;max-width:430px;margin:0 0 4px}
+.journey-panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 18px}
+.journey-panel{position:relative;display:block;isolation:isolate;min-height:540px;overflow:hidden;background:#172B3A;color:white;transition:transform .35s}
+.journey-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s}
+.journey-panel .panel-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,26,36,.14) 0%,rgba(12,26,36,.06) 28%,rgba(12,26,36,.78) 100%);transition:background .4s}
+.journey-panel:hover img{transform:scale(1.07);filter:saturate(1.08)}
+.journey-panel:hover .panel-shade{background:linear-gradient(180deg,rgba(12,26,36,.20),rgba(12,26,36,.10) 20%,rgba(12,26,36,.88) 100%)}
+.panel-top{position:absolute;top:23px;left:23px;font-size:9px;letter-spacing:1.6px;color:rgba(255,255,255,.9);font-weight:600}
+.panel-top i{color:#D3B990;font-style:normal;padding:0 4px}
+.panel-content{position:absolute;left:25px;right:18px;bottom:28px;display:flex;flex-direction:column;align-items:flex-start}
+.panel-content small{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#D8C5A7;margin-bottom:11px}
+.panel-content strong{font:500 clamp(28px,3.2vw,43px)/1.02 var(--serif);letter-spacing:-.8px;color:white}
+.panel-link{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;margin-top:20px;padding-top:13px;border-top:1px solid rgba(255,255,255,.45);font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:white;opacity:.9;transition:opacity .25s}
+.panel-link b{font-size:18px;color:#D3B990;font-weight:400;transition:transform .25s}
+.journey-panel:hover .panel-link{opacity:1}.journey-panel:hover .panel-link b{transform:translate(4px,-3px)}
+.panel-watermark{position:absolute;right:-8px;top:46%;font:600 62px var(--serif);letter-spacing:4px;color:rgba(255,255,255,.11);writing-mode:vertical-rl;pointer-events:none}
+.journey-bottom{display:flex;justify-content:space-between;padding-top:17px;color:#879098;font-size:8px;letter-spacing:1.7px}
+.journey-scroll b{color:#B59A72;font-size:14px;margin-left:8px}
+@media(min-width:1000px){.journey-panel{min-height:570px}.journey-panel:hover{transform:translateY(-7px)}}
+@media(max-width:900px){.journey-heading{gap:35px}.journey-panels{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-panel{min-height:440px}}
+@media(max-width:600px){.visual-journey{padding:72px 0 30px}.journey-heading{grid-template-columns:1fr;gap:15px;margin-bottom:25px}.journey-heading h2{font-size:45px}.journey-panels{grid-template-columns:1fr;padding:0 12px;gap:9px}.journey-panel{min-height:410px}.panel-content{left:22px;bottom:24px}.panel-content strong{font-size:42px}.panel-watermark{font-size:52px}.journey-bottom{padding-left:16px;padding-right:16px}.journey-scroll{display:none}}
+
+
+/* Catalogue architecture: concise homepage preview + dedicated full catalogue */
+#catalogue{display:none;background:#eeede8;min-height:75vh;padding-top:145px}
+body.catalogue-mode main>:not(#catalogue){display:none!important}
+body.catalogue-mode #catalogue{display:block!important}
+.catalogue-page-intro{max-width:720px;margin-bottom:42px}
+.catalogue-page-intro h1{font:500 clamp(48px,6vw,72px)/1.02 var(--serif);color:var(--navy);letter-spacing:-1.8px;margin:14px 0}
+.catalogue-page-intro h1 em{color:#9B815E;font-weight:500}
+.catalogue-page-intro p{font-size:14px;line-height:1.85;color:var(--muted);max-width:570px}
+.catalogue-page-bar{border-top:1px solid #d9d7d0;padding-top:22px;margin-bottom:25px}
+.catalogue-page-bar .catalogue-tools{margin-top:18px}
+.home-featured{background:#F5F4F0}
+.featured-bottom{display:flex;justify-content:center;margin-top:32px}
+.home-featured .cards{grid-template-columns:repeat(3,1fr)}
+.home-featured .property-card:nth-child(n+4){display:none}
+.price-row .price{font-size:14px;color:var(--navy)}
+.price-row .price small{font-size:9px;color:var(--muted)}
+.detail-price{font:500 21px var(--serif);color:var(--navy);margin:18px 0}
+.catalogue-help{margin-top:65px;padding:32px;background:#172B3A;color:white;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.catalogue-help h2{font:500 32px var(--serif);margin:8px 0}
+.catalogue-help p{color:#c4cdd2;font-size:12px;max-width:500px}
+.catalogue-help .eyebrow{color:#D7C3A4}
+body.catalogue-mode header{position:absolute;background:#172B3A}
+body.catalogue-mode #catalogue{padding-top:145px}
+@media(max-width:700px){
+ #catalogue{padding-top:105px}
+ .catalogue-page-intro h1{font-size:48px}
+ .home-featured .cards{grid-template-columns:1fr}
+ .catalogue-help{display:block;padding:25px}
+ .catalogue-help .btn{margin-top:12px}
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#">ESTATE<span>FLOW</span>.</a>
+<nav class="navlinks" id="navlinks"><a href="#home">The beginning</a><a href="#discover">Discover</a><a href="#catalogue">Explore properties</a><a href="#about">Our story</a><a href="#contact">Connect</a></nav>
+<a class="nav-cta" href="#catalogue">View catalogue ↗</a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-content">
+<div class="eyebrow">A considered approach to real estate</div>
+<h1>Find a place<br>to call yours.</h1>
+<p>Somewhere to begin. Somewhere to grow. Somewhere that feels like you. Explore considered homes and spaces, with thoughtful guidance at every step.</p>
+<div class="hero-actions"><a class="btn" href="#catalogue">Explore properties <span>↗</span></a><a class="btn outline" href="#about">Discover EstateFlow</a></div>
+</div><div class="hero-note">Spaces that move you · Est. 2018</div></section>
+
+<div class="wrap search-shell"><form class="searchbox" id="quickSearch">
+<div class="field"><label>I'm looking to</label><select id="quickPurpose"><option value="all">Buy or rent</option><option value="Buy">Buy a property</option><option value="Rent">Rent a property</option></select></div>
+<div class="field"><label>Location</label><input id="quickLocation" placeholder="City, neighbourhood..."></div>
+<div class="field"><label>Property type</label><select id="quickType"><option value="all">Any property</option><option>Apartment</option><option>Villa</option><option>Commercial</option></select></div>
+<div class="field"><label>Configuration</label><select id="quickBeds"><option value="all">Any configuration</option><option value="1">1 BHK / 1 room</option><option value="2">2 BHK / 2 rooms</option><option value="3">3 BHK / 3 rooms</option><option value="4">4+ BHK / rooms</option></select></div>
+<button class="btn dark" type="submit">Find a property →</button>
+</form></div>
+
+<section class="section" id="about"><div class="wrap intro-grid">
+<div class="intro-image"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85" alt="Sunlit contemporary home interior"><div class="image-caption">Space to live beautifully.</div></div>
+<div class="intro-copy"><div class="eyebrow">A little about us</div><h2>A place is more than four walls. It is everything that happens within them.</h2><p>Finding the right space is a personal journey. At EstateFlow, we bring together considered property choices, clear information and thoughtful guidance — so you can make your next move with confidence.</p><p>From the first browse to the moment you step through the door, we're here to make the process feel straightforward, informed and human.</p>
+<div class="stat-row"><div class="stat"><strong>250+</strong><span>Spaces explored</span></div><div class="stat"><strong>12+</strong><span>Local markets</span></div><div class="stat"><strong>8 yrs</strong><span>Local experience</span></div></div><a class="text-link" href="#services">Discover our approach ↗</a></div>
+</div></section>
+
+<section class="visual-journey" id="discover">
+  <div class="wrap journey-heading">
+    <div><div class="eyebrow">A search that starts with you</div><h2 class="serif">First, imagine <em>what's next.</em></h2></div>
+    <p>Maybe it's slow mornings in a sunlit home. Maybe it's a space where an idea becomes something bigger. Whatever you're moving towards, let's start there.</p>
+  </div>
+  <div class="journey-panels" id="journeyPanels">
+    <a class="journey-panel jp-home" href="#catalogue" data-discover="Residential" aria-label="Explore homes">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1500&q=90" alt="Sunlit, welcoming home interior"><span class="panel-shade"></span><span class="panel-top">01 <i>·</i> THE EVERYDAY</span>
+      <span class="panel-content"><small>For the moments that matter</small><strong>A place<br>to belong.</strong><span class="panel-link">Discover homes <b>↗</b></span></span><span class="panel-watermark">HOME</span>
+    </a>
+    <a class="journey-panel jp-work" href="#catalogue" data-discover="Commercial" aria-label="Explore workspaces">
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1500&q=90" alt="Creative modern workspace"><span class="panel-shade"></span><span class="panel-top">02 <i>·</i> THE AMBITION</span>
+      <span class="panel-content"><small>For everything you're building</small><strong>Room to<br>become.</strong><span class="panel-link">Explore workspaces <b>↗</b></span></span><span class="panel-watermark">WORK</span>
+    </a>
+    <a class="journey-panel jp-rent" href="#catalogue" data-discover="Rent" aria-label="Explore rental properties">
+      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1500&q=90" alt="Warm, contemporary apartment interior"><span class="panel-shade"></span><span class="panel-top">03 <i>·</i> THE NEW BEGINNING</span>
+      <span class="panel-content"><small>For wherever life takes you</small><strong>A fresh<br>beginning.</strong><span class="panel-link">Find a rental <b>↗</b></span></span><span class="panel-watermark">BEGIN</span>
+    </a>
+    <a class="journey-panel jp-buy" href="#catalogue" data-discover="Buy" aria-label="Explore properties to buy">
+      <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1500&q=90" alt="Distinctive modern home architecture"><span class="panel-shade"></span><span class="panel-top">04 <i>·</i> THE FUTURE</span>
+      <span class="panel-content"><small>For the life you're shaping</small><strong>Make it<br>your own.</strong><span class="panel-link">Explore to buy <b>↗</b></span></span><span class="panel-watermark">OWN</span>
+    </a>
+  </div>
+  <div class="wrap journey-bottom"><span>CHOOSE A DIRECTION TO BEGIN</span><span class="journey-scroll">SCROLL TO EXPLORE <b>↓</b></span></div>
+</section>
+<section class="section catalogue" id="catalogue"><div class="wrap">
+<div class="catalogue-page-intro"><div class="eyebrow">The property collection</div><h1 class="serif">Explore spaces<br><em>that feel right.</em></h1><p>Take your time, explore the details and discover the spaces that fit what you're looking for. For current pricing and availability, simply enquire with us.</p></div>
+<div class="catalogue-page-bar"><div class="filters" id="categoryFilters"><button class="chip active" data-category="All">All properties</button><button class="chip" data-category="Buy">For sale</button><button class="chip" data-category="Rent">For rent</button><button class="chip" data-category="Residential">Residential</button><button class="chip" data-category="Commercial">Commercial</button></div>
+<div class="catalogue-tools"><span id="resultCount">Showing 6 properties</span><select id="sortSelect"><option value="featured">Sort: Featured</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></div></div>
+<div class="cards" id="propertyCards"></div>
+<div class="catalogue-help"><div><span class="eyebrow">Looking for something specific?</span><h2 class="serif">Tell us what you have in mind.</h2><p>Share your preferred location, property type and requirements. We'll help you explore suitable options.</p></div><button class="btn" data-open-form="requirement">Share your requirement ↗</button></div>
+</div></section>
+
+<section class="section home-featured" id="featured"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">A few places to begin</div><h2>Featured spaces.</h2></div><p>A small selection to spark your search. Explore the full collection to see more homes, rentals and commercial spaces.</p></div>
+<div class="cards" id="featuredCards"></div>
+<div class="featured-bottom"><a class="btn dark" href="#catalogue">Explore the full catalogue ↗</a></div>
+</div></section>
+<section class="feature-band"><div class="wrap feature-grid">
+<div><div class="eyebrow">The EstateFlow difference</div><h2>Because the little things make a difference.</h2><p>We believe finding a property should feel considered, not overwhelming. That's why we bring together useful details, honest presentation and a guided experience — all in one place.</p><p>Explore at your own pace, understand your options and connect with us when you're ready.</p><a class="btn" href="#contact">Start a conversation ↗</a></div>
+<div class="feature-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85" alt="Modern home architecture and interior"></div>
+</div></section>
+
+<section class="section" id="services"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">How we can help</div><h2>A little guidance can change the whole journey.</h2></div><p>Whether you're searching for a home, a new investment or a space for your business, explore the ways we can help.</p></div>
+<div class="service-grid">
+<div class="service"><span class="num">01</span><h3>Buying a home</h3><p>Explore residential options, understand the details and get guidance as you find a place that feels right.</p></div>
+<div class="service"><span class="num">02</span><h3>Finding a rental</h3><p>Discover spaces that suit your lifestyle, preferred location and budget, with support along the way.</p></div>
+<div class="service"><span class="num">03</span><h3>Commercial spaces</h3><p>Find offices and commercial properties that align with your business needs and future plans.</p></div>
+<div class="service"><span class="num">04</span><h3>Property consultation</h3><p>Talk through your requirements and get help understanding the options available to you.</p></div>
+<div class="service"><span class="num">05</span><h3>Site visit coordination</h3><p>Arrange a visit to explore a property in person and get a better feel for the space.</p></div>
+<div class="service"><span class="num">06</span><h3>Custom property search</h3><p>Have a specific location or requirement in mind? Tell us what you're looking for and we'll connect with you.</p></div>
+</div>
+</div></section>
+
+<section class="section" style="padding-top:15px"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">A closer look</div><h2>Take a moment. Take it all in.</h2></div><p>A glimpse into the details, textures and architecture that make a space feel like somewhere you belong.</p></div>
+<div class="gallery-grid"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85" alt="Contemporary living room"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=85" alt="Modern kitchen"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85" alt="Modern architecture"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1300&q=85" alt="Warm residential interior"></div>
+</div></section>
+
+<section class="section process"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A simpler way forward</div><h2>From the first look to the front door.</h2></div><p>From first discovery to a real-world visit, we keep the journey simple and transparent.</p></div>
+<div class="steps"><div class="step"><span>01</span><h3>Explore</h3><p>Browse spaces, compare options and discover what feels right.</p></div><div class="step"><span>02</span><h3>Shortlist</h3><p>Review the details, pricing and features that matter to you.</p></div><div class="step"><span>03</span><h3>Connect</h3><p>Send an enquiry or share your requirements with our team.</p></div><div class="step"><span>04</span><h3>Experience</h3><p>Arrange a visit and take the next step with clarity.</p></div></div>
+</div></section>
+
+<section class="cta" id="contact"><div class="wrap"><div class="eyebrow">Your search starts here</div><h2>Your story could begin here.</h2><p>Haven't found exactly what you're looking for? Tell us what you have in mind. Your vision doesn't have to fit our listings — let's start with a conversation.</p><button class="btn" data-open-form="requirement">Share your requirement ↗</button></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-grid">
+<div><div class="footer-brand">ESTATE<span style="color:var(--gold)">FLOW</span>.</div><p>Thoughtfully selected spaces.<br>Clear guidance. A simpler move.</p></div>
+<div><h4>Explore</h4><a href="#catalogue">All properties</a><br><a href="#catalogue" data-footer-filter="Buy">For sale</a><br><a href="#catalogue" data-footer-filter="Rent">For rent</a><br><a href="#catalogue" data-footer-filter="Commercial">Commercial</a></div>
+<div><h4>Discover</h4><a href="#about">About us</a><br><a href="#services">Our services</a><br><a href="#services">Our approach</a></div>
+<div><h4>Get in touch</h4><p>Mumbai, Maharashtra<br>India</p><a href="mailto:hello@estateflow.example">hello@estateflow.example</a><br><button class="text-link" style="background:none;border:0;border-bottom:1px solid var(--gold);color:white;padding:0;margin-top:8px" data-open-form="callback">Request a callback ↗</button></div>
+</div><div class="copyright"><span>© 2026 EstateFlow. Concept website for demonstration.</span><span>Privacy · Terms · Instagram</span></div></div></footer>
+
+<div class="modal" id="detailModal"><div class="modal-panel"><button class="modal-close" data-close>×</button><div id="detailContent"></div></div></div>
+<div class="modal" id="formModal"><div class="modal-panel form-panel"><button class="modal-close" data-close>×</button><div class="eyebrow">Let's connect</div><h2 id="formTitle">Tell us what you need.</h2><p id="formSubtitle" style="font-size:12px;color:var(--muted)">Share a few details and our team will get in touch.</p>
+<form id="leadForm"><div class="form-grid">
+<div class="field"><label>Your name</label><input required name="name" placeholder="Full name"></div>
+<div class="field"><label>Phone number</label><input required name="phone" type="tel" placeholder="+91"></div>
+<div class="field"><label>Email address</label><input name="email" type="email" placeholder="you@example.com"></div>
+<div class="field"><label>I'm interested in</label><select name="interest"><option>Buying</option><option>Renting</option><option>Commercial property</option><option>Consultation</option></select></div>
+<div class="field full"><label>Preferred location / property</label><input name="location" placeholder="Tell us where or which property"></div>
+<div class="field"><label>Budget (optional)</label><input name="budget" placeholder="Your budget"></div>
+<div class="field"><label>Preferred date (optional)</label><input name="date" type="date"></div>
+<div class="field full"><label>Anything else we should know?</label><textarea name="notes" placeholder="Share your requirements..."></textarea></div>
+<div class="full"><button class="btn dark" type="submit">Submit request ↗</button></div>
+</div><div class="success" id="formSuccess">Thank you! Your request has been recorded in this demo. Our team would follow up with you.</div></form>
+</div></div>
+
+<script>
+const properties=[
+{id:'EF-001',title:'The Veridian Residence',location:'Bandra West, Mumbai',type:'Apartment',category:'Residential',purpose:'Buy',price:28500000,display:'₹2.85 Cr',beds:3,baths:3,area:'1,420 sq. ft.',basis:'Total property price',status:'Available',tag:'Featured',img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85',desc:'A refined residence with generous proportions, thoughtful detailing and an inviting sense of calm in the heart of Bandra.',amenities:['Swimming pool','Fitness centre','Covered parking','24/7 security','Landscaped deck']},
+{id:'EF-002',title:'Casa Solana',location:'Powai, Mumbai',type:'Apartment',category:'Residential',purpose:'Buy',price:16800000,display:'₹1.68 Cr',beds:2,baths:2,area:'980 sq. ft.',basis:'Total property price',status:'Available',tag:'New listing',img:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85',desc:'A light-filled contemporary apartment with an easy flow between living spaces and a welcoming neighbourhood setting.',amenities:['Clubhouse','Children’s play area','Gymnasium','Power backup']},
+{id:'EF-003',title:'The Courtyard House',location:'Thane West, Thane',type:'Villa',category:'Residential',purpose:'Buy',price:42500000,display:'₹4.25 Cr',beds:4,baths:4,area:'2,600 sq. ft.',basis:'Total property price',status:'Available',tag:'Signature',img:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85',desc:'A spacious independent home designed around natural light, open-air moments and comfortable everyday living.',amenities:['Private garden','Terrace','Two-car parking','Modular kitchen']},
+{id:'EF-004',title:'The Linden Apartment',location:'Andheri East, Mumbai',type:'Apartment',category:'Residential',purpose:'Rent',price:68000,display:'₹68,000 / month',beds:2,baths:2,area:'860 sq. ft.',basis:'Monthly rent',status:'Available',tag:'For rent',img:'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85',desc:'A well-planned furnished apartment with practical amenities and convenient access to everyday essentials.',amenities:['Furnished','Lift','Parking','Security']},
+{id:'EF-005',title:'Harbour Point Offices',location:'Lower Parel, Mumbai',type:'Commercial',category:'Commercial',purpose:'Rent',price:195000,display:'₹1.95 L / month',beds:null,baths:2,area:'1,850 sq. ft.',basis:'Monthly rent',status:'Available',tag:'Commercial',img:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85',desc:'Flexible, professionally presented office space with excellent natural light and a central business-district address.',amenities:['Reception area','Meeting rooms','Central air conditioning','High-speed lifts']},
+{id:'EF-006',title:'The Atelier Workspace',location:'Goregaon East, Mumbai',type:'Commercial',category:'Commercial',purpose:'Buy',price:13200000,display:'₹1.32 Cr',beds:null,baths:1,area:'1,100 sq. ft.',basis:'Total property price',status:'Available',tag:'Opportunity',img:'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85',desc:'A versatile commercial unit suited to a growing team, with a flexible floor plate and contemporary building facilities.',amenities:['Visitor parking','Power backup','Security','High-speed lifts']}
+];
+let activeCategory='All', searchState={};
+const cards=document.getElementById('propertyCards');
+const fmt=n=>n;
+
+function showCatalogue(){
+ document.body.classList.add('catalogue-mode');
+ if(location.hash!=='#catalogue') history.replaceState(null,'','#catalogue');
+ document.getElementById('catalogue').scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById('navlinks').classList.remove('show');
+}
+function showHome(){
+ document.body.classList.remove('catalogue-mode');
+ if(location.hash==='#catalogue') history.replaceState(null,'',location.pathname+location.search);
+}
+function applyRoute(){
+ if(location.hash==='#catalogue'){document.body.classList.add('catalogue-mode');window.scrollTo(0,0)}
+ else{document.body.classList.remove('catalogue-mode')}
+}
+window.addEventListener('hashchange',applyRoute);
+
+function render(){
+ let list=properties.filter(p=>{
+  if(activeCategory==='Buy'||activeCategory==='Rent')if(p.purpose!==activeCategory)return false;
+  if(activeCategory==='Residential'||activeCategory==='Commercial')if(p.category!==activeCategory)return false;
+  if(searchState.purpose&&searchState.purpose!=='all'&&p.purpose!==searchState.purpose)return false;
+  if(searchState.type&&searchState.type!=='all'&&p.type!==searchState.type)return false;
+  if(searchState.location&&!p.location.toLowerCase().includes(searchState.location.toLowerCase()))return false;
+  if(searchState.beds&&searchState.beds!=='all'){
+   const n=Number(searchState.beds);
+   if(n===4 ? !(p.beds>=4) : p.beds!==n)return false;
+  }
+  return true;
+ });
+ const sort=document.getElementById('sortSelect').value;
+ if(sort==='az')list.sort((a,b)=>a.title.localeCompare(b.title));
+ if(sort==='za')list.sort((a,b)=>b.title.localeCompare(a.title));
+ document.getElementById('resultCount').textContent=`Showing ${list.length} ${list.length===1?'property':'properties'}`;
+ const cardHTML=p=>`<article class="property-card" data-id="${p.id}" tabindex="0" role="button" aria-label="View ${p.title}">
+ <div class="card-img"><img src="${p.img}" alt="${p.title}"><span class="tag ${p.tag==='Featured'?'gold':''}">${p.tag}</span><button class="heart" aria-label="Save property" onclick="event.stopPropagation();this.classList.toggle('saved');this.textContent=this.classList.contains('saved')?'♥':'♡'">♡</button></div>
+ <div class="card-body"><div class="card-location">${p.location} · ${p.purpose==='Buy'?'For sale':'For rent'}</div><h3 class="card-title">${p.title}</h3><p class="card-desc">${p.type} · ${p.category}</p><div class="specs">${p.beds?`<span>${p.beds} Beds</span><span>${p.baths} Baths</span>`:`<span>Commercial space</span>`}<span>${p.area}</span></div><div class="price-row"><div class="price">Enquire for details<small>Pricing and availability on request</small></div><span class="arrow">↗</span></div></div></article>`;
+ cards.innerHTML=list.length?list.map(cardHTML).join(''):'<div class="empty">No properties match those filters yet.<br><button class="text-link" style="margin-top:12px;background:none;border:0" onclick="clearFilters()">Clear filters ↗</button></div>';
+ const featured=document.getElementById('featuredCards');
+ if(featured)featured.innerHTML=properties.slice(0,3).map(cardHTML).join('');
+}
+function clearFilters(){activeCategory='All';searchState={};document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.category==='All'));document.getElementById('quickSearch').reset();render()}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{activeCategory=b.dataset.category;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===b));searchState={};render()}));
+document.getElementById('quickSearch').addEventListener('submit',e=>{e.preventDefault();searchState={purpose:document.getElementById('quickPurpose').value,location:document.getElementById('quickLocation').value.trim(),type:document.getElementById('quickType').value,beds:document.getElementById('quickBeds').value};activeCategory='All';document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.category==='All'));showCatalogue();render()});
+document.getElementById('sortSelect').addEventListener('change',render);
+cards.addEventListener('click',e=>{const card=e.target.closest('.property-card');if(card)openDetail(card.dataset.id)});
+document.getElementById('featuredCards').addEventListener('click',e=>{const card=e.target.closest('.property-card');if(card)openDetail(card.dataset.id)});
+[cards,document.getElementById('featuredCards')].forEach(container=>container.addEventListener('keydown',e=>{if(e.key==='Enter'){const card=e.target.closest('.property-card');if(card)openDetail(card.dataset.id)}}));
+function openDetail(id){const p=properties.find(x=>x.id===id);document.getElementById('detailContent').innerHTML=`<div class="detail-grid"><div class="detail-image"><img src="${p.img}" alt="${p.title}"></div><div class="detail-content"><div class="eyebrow">${p.location} · ${p.id}</div><h2>${p.title}</h2><div class="detail-price">Pricing on request<div style="font-size:10px;color:var(--muted);font-weight:400">Contact us for current pricing and availability</div></div><p>${p.desc}</p><div class="detail-specs"><div><strong>${p.type}</strong>Property type</div><div><strong>${p.area}</strong>Area</div>${p.beds?`<div><strong>${p.beds} BHK</strong>Configuration</div><div><strong>${p.baths}</strong>Bathrooms</div>`:`<div><strong>Commercial</strong>Category</div><div><strong>${p.status}</strong>Availability</div>`}</div><div class="eyebrow">Property highlights</div><p>${p.amenities.join(' · ')}</p><button class="btn dark" onclick="openForm('enquiry','${p.title.replace(/'/g,"\\'")}')">Enquire about this property ↗</button> <button class="btn light-outline" onclick="openForm('visit','${p.title.replace(/'/g,"\\'")}')">Request a visit</button></div></div>`;document.getElementById('detailModal').classList.add('open')}
+function openForm(type='requirement',property=''){
+ const titles={requirement:'Tell us what you need.',callback:'Request a callback.',enquiry:'Enquire about this property.',visit:'Arrange a property visit.'};
+ document.getElementById('formTitle').textContent=titles[type]||titles.requirement;
+ document.getElementById('formSubtitle').textContent=property?`You're enquiring about ${property}. Share your details and preferred next step.`:'Share a few details and our team will get in touch.';
+ document.getElementById('leadForm').dataset.type=type;document.getElementById('leadForm').dataset.property=property;
+ document.getElementById('formSuccess').style.display='none';document.getElementById('leadForm').style.display='block';document.getElementById('formModal').classList.add('open');
+}
+document.querySelectorAll('[data-open-form]').forEach(b=>b.addEventListener('click',()=>openForm(b.dataset.openForm)));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('.modal').classList.remove('open')));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());const req={...data,type:e.target.dataset.type,property:e.target.dataset.property,submittedAt:new Date().toISOString()};const old=JSON.parse(localStorage.getItem('estateflow_demo_requests')||'[]');old.push(req);localStorage.setItem('estateflow_demo_requests',JSON.stringify(old));document.getElementById('leadForm').style.display='none';document.getElementById('formSuccess').style.display='block'});
+document.querySelectorAll('[data-footer-filter]').forEach(a=>a.addEventListener('click',()=>{activeCategory=a.dataset.footerFilter;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.category===activeCategory));searchState={};render()}));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('show')));
+document.querySelectorAll('a[href="#home"],a[href="#about"],a[href="#discover"],a[href="#contact"]').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('catalogue-mode')));
+
+applyRoute();
+render();
+
+document.querySelectorAll('[data-discover]').forEach(a=>a.addEventListener('click',()=>{
+ const choice=a.dataset.discover;
+ activeCategory=choice;
+ document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.category===activeCategory));
+ searchState={};showCatalogue();render();
+}));
+const revealTargets=document.querySelectorAll('.section-head,.intro-image,.intro-copy,.service,.step,.feature-image,.gallery-grid,.property-card');
+revealTargets.forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver' in window){
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}
+ }),{threshold:.12});
+ revealTargets.forEach(el=>revealObserver.observe(el));
+}else{revealTargets.forEach(el=>el.classList.add('visible'))}
+
+</script>
+</body>
+</html>
